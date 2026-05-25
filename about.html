@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About Us — Synent Nexus</title>
+  <meta name="description"
+    content="Learn about Synent Nexus — our mission, our architectural values, our team of experts, and the journey of engineering high-impact digital systems." />
+  <link rel="stylesheet" href="css/style.css" />
+  <style>
+    /* ---- ABOUT PAGE SPECIFIC STYLES ---- */
+    
+    /* Stats Layout */
+    .about-stats-container {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.5px;
+      background: var(--text-main);
+      border: 1px solid var(--text-main);
+      border-radius: var(--radius-xs);
+      overflow: hidden;
+      box-shadow: 4px 4px 0px var(--text-main);
+    }
+    
+    .about-stat-cell {
+      background: var(--bg-surface);
+      padding: 32px 24px;
+      text-align: center;
+    }
+    
+    /* Values Grid Section */
+    .values-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 28px;
+    }
+    
+    .value-card-editorial {
+      background: var(--bg-surface);
+      border: 1px solid var(--text-main);
+      border-radius: var(--radius-xs);
+      padding: 36px 28px;
+      transition: var(--t);
+    }
+    
+    .value-card-editorial:hover {
+      transform: translate(-6px, -6px);
+      box-shadow: 6px 6px 0px var(--text-main);
+    }
+    
+    /* Team Card Stark Box */
+    .team-grid-editorial {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 24px;
+    }
+    
+    .team-card-editorial {
+      background: var(--bg-surface);
+      border: 1px solid var(--text-main);
+      border-radius: var(--radius-xs);
+      overflow: hidden;
+      transition: var(--t);
+    }
+    
+    .team-card-editorial:hover {
+      transform: translate(-4px, -4px);
+      box-shadow: 4px 4px 0px var(--text-main);
+    }
+    
+    .team-avatar-box {
+      height: 180px;
+      background: var(--bg-surface-sub);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 3.5rem;
+      border-bottom: 1px solid var(--text-main);
+      position: relative;
+    }
+    
+    .team-social-drawer {
+      position: absolute;
+      inset: 0;
+      background: rgba(197, 255, 65, 0.95);
+      border-bottom: 1.5px solid var(--text-main);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      opacity: 0;
+      transition: var(--t);
+    }
+    
+    .team-card-editorial:hover .team-social-drawer {
+      opacity: 1;
+    }
+    
+    .team-drawer-btn {
+      width: 36px; height: 36px;
+      border: 1px solid var(--text-main);
+      background: var(--bg-surface);
+      display: flex; align-items: center; justify-content: center;
+      border-radius: var(--radius-xs);
+      font-size: 0.8rem;
+      font-weight: 700;
+      transition: var(--t);
+      color: var(--text-main);
+    }
+    
+    .team-drawer-btn:hover {
+      background: var(--text-main);
+      color: var(--accent-lime);
+    }
+    
+    .team-info-box {
+      padding: 24px 20px;
+    }
+    
+    .team-role-tag {
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-top: 2px;
+      letter-spacing: 0.05em;
+    }
+    
+    /* Timeline Stark Layout */
+    .timeline-editorial {
+      position: relative;
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+    
+    .timeline-editorial::before {
+      content: '';
+      position: absolute;
+      left: 32px;
+      top: 0; bottom: 0;
+      width: 1.5px;
+      background: var(--text-main);
+    }
+    
+    .timeline-item-editorial {
+      position: relative;
+      margin-bottom: 48px;
+      padding-left: 64px;
+    }
+    
+    .timeline-bullet {
+      position: absolute;
+      left: 24px;
+      top: 6px;
+      width: 18px; height: 18px;
+      background: var(--accent-lime);
+      border: 2px solid var(--text-main);
+      border-radius: 50%;
+    }
+    
+    .timeline-year-badge {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      background: var(--text-main);
+      color: var(--bg-page);
+      padding: 3px 10px;
+      border-radius: var(--radius-xs);
+      margin-bottom: 12px;
+    }
+    
+    .timeline-box {
+      background: var(--bg-surface);
+      border: 1px solid var(--text-main);
+      border-radius: var(--radius-xs);
+      padding: 24px;
+      box-shadow: 4px 4px 0px var(--text-main);
+    }
+    
+    @media (max-width: 1024px) {
+      .values-grid { grid-template-columns: repeat(2, 1fr); }
+      .team-grid-editorial { grid-template-columns: repeat(2, 1fr); }
+    }
+    
+    @media (max-width: 768px) {
+      .values-grid { grid-template-columns: 1fr; }
+      .team-grid-editorial { grid-template-columns: 1fr; }
+      .timeline-editorial::before { left: 16px; }
+      .timeline-item-editorial { padding-left: 44px; }
+      .timeline-bullet { left: 8px; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- HEADER -->
+  <header id="main-header">
+    <div class="header-inner">
+      <a href="index.html" class="logo">
+        <div class="logo-icon">⚡</div>
+        <span class="logo-text">Synent<span>Nexus</span></span>
+      </a>
+      <nav aria-label="Main navigation">
+        <ul class="nav-links">
+          <li><a href="index.html" class="nav-link">Home</a></li>
+          <li><a href="about.html" class="nav-link">About</a></li>
+          <li><a href="services.html" class="nav-link">Services</a></li>
+          <li><a href="contact.html" class="nav-link">Contact</a></li>
+        </ul>
+      </nav>
+      <div class="header-actions">
+        <button class="theme-toggle" id="theme-toggle-btn" aria-label="Toggle theme">🌙</button>
+        <a href="contact.html" class="btn btn-dark btn-sm">Get Started</a>
+        <button class="hamburger" id="hamburger-btn" aria-label="Open menu" aria-expanded="false">
+          <span class="hamburger-line"></span>
+          <span class="hamburger-line"></span>
+          <span class="hamburger-line"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Drawer -->
+  <nav class="mobile-menu" id="mobile-menu" aria-label="Mobile navigation">
+    <button class="mobile-close" id="mobile-close" aria-label="Close menu">✕</button>
+    <a href="index.html" class="mobile-nav-link">Home</a>
+    <a href="about.html" class="mobile-nav-link">About</a>
+    <a href="services.html" class="mobile-nav-link">Services</a>
+    <a href="contact.html" class="mobile-nav-link">Contact</a>
+  </nav>
+
+  <div id="toast-container" class="toast-container"></div>
+
+  <main class="page-content">
+
+    <!-- PAGE HERO -->
+    <section class="page-hero" aria-label="About us page hero">
+      <div class="container">
+        <div class="breadcrumb">
+          <a href="index.html">Home</a>
+          <span class="breadcrumb-sep">→</span>
+          <span>About</span>
+        </div>
+        <span class="section-eyebrow">Studio Profile</span>
+        <h1 class="display-editorial mt-1">We are the architects<br />of <em>digital</em> systems.</h1>
+        <p class="body-lg mt-3" style="max-width: 600px;">Founded on a premise of high technical caliber and bold typographic contrast, Synent Nexus designs edge-scale digital infrastructures for forward-thinking organizations worldwide.</p>
+      </div>
+    </section>
+
+    <!-- MISSION STATEMENT SECTION -->
+    <section class="section-pad" aria-label="Our mission and statistics">
+      <div class="container">
+        <div class="grid-2" style="align-items: center; gap: 60px;">
+          <!-- Left: Narrative -->
+          <div class="reveal">
+            <span class="section-eyebrow" style="padding-left: 0; border: none;">✦ The Mission</span>
+            <h2 class="display-md mt-2 mb-3">Connecting extreme technical capability with <em>stark</em> aesthetics.</h2>
+            <p class="body-md mb-3">We believe business applications shouldn't be boring. Our purpose is to design visual experiences that demand attention, driven by robust backend logic models and micro-optimized speed tiers.</p>
+            <p class="body-md mb-4">We act as a direct development partner, working alongside your technical executives to shape LLM pipelines, CMS matrices, and pixel-precise frontends.</p>
+            <div class="flex gap-2 flex-wrap">
+              <a href="services.html" class="btn btn-dark">View Capabilities</a>
+              <a href="contact.html" class="btn btn-outline">Start Consultation</a>
+            </div>
+          </div>
+
+          <!-- Right: Stark Numbers Panel -->
+          <div class="reveal reveal-delay-2">
+            <div class="about-stats-container">
+              <div class="about-stat-cell">
+                <span class="counter font-serif-italic" data-target="150" data-suffix="+" style="font-size: 2.2rem; font-weight: 700; color: var(--text-main);">0+</span>
+                <div style="font-size: 0.68rem; font-weight: 800; text-transform: uppercase; color: var(--text-muted); margin-top: 6px;">Projects Completed</div>
+              </div>
+              <div class="about-stat-cell">
+                <span class="counter font-serif-italic" data-target="98" data-suffix="%" style="font-size: 2.2rem; font-weight: 700; color: var(--text-main);">0%</span>
+                <div style="font-size: 0.68rem; font-weight: 800; text-transform: uppercase; color: var(--text-muted); margin-top: 6px;">Client Satisfaction</div>
+              </div>
+              <div class="about-stat-cell">
+                <span class="counter font-serif-italic" data-target="28" data-suffix="+" style="font-size: 2.2rem; font-weight: 700; color: var(--text-main);">0+</span>
+                <div style="font-size: 0.68rem; font-weight: 800; text-transform: uppercase; color: var(--text-muted); margin-top: 6px;">Countries Served</div>
+              </div>
+              <div class="about-stat-cell">
+                <span class="counter font-serif-italic" data-target="5" data-suffix=" Yrs" style="font-size: 2.2rem; font-weight: 700; color: var(--text-main);">0 Yrs</span>
+                <div style="font-size: 0.68rem; font-weight: 800; text-transform: uppercase; color: var(--text-muted); margin-top: 6px;">Studio Operations</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CORE VALUES SECTION -->
+    <section class="section-pad" style="background: var(--bg-surface-sub); border-top: 1px solid var(--text-main); border-bottom: 1px solid var(--text-main);" aria-label="Our core values">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow">Studio Code</span>
+          <h2 class="display-lg">The values that govern<br />our <em>operations</em>.</h2>
+          <p>We build with long-term architectural scalability in mind. No placeholders, no bloat, no compromises.</p>
+        </div>
+
+        <div class="values-grid">
+          <!-- Value 1 -->
+          <div class="value-card-editorial reveal reveal-delay-1">
+            <span class="feature-num">01/</span>
+            <h3 class="heading-lg mb-2">Technical Rigor</h3>
+            <p class="body-md">We structure dry, maintainable scripts with test suites, secure APIs, and edge-scaling capacities. We build solid architectures that last.</p>
+          </div>
+
+          <!-- Value 2 -->
+          <div class="value-card-editorial reveal reveal-delay-2">
+            <span class="feature-num">02/</span>
+            <h3 class="heading-lg mb-2">Stark Simplicity</h3>
+            <p class="body-md">We value visual clarity. Massive headings, editorial fonts, and lots of white space to make your content easy to read and act on.</p>
+          </div>
+
+          <!-- Value 3 -->
+          <div class="value-card-editorial reveal reveal-delay-3">
+            <span class="feature-num">03/</span>
+            <h3 class="heading-lg mb-2">AI Preparedness</h3>
+            <p class="body-md">We don't treat AI as a buzzword. We build actual RAG pipelines, fine-tuned model APIs, and intelligent data systems.</p>
+          </div>
+
+          <!-- Value 4 -->
+          <div class="value-card-editorial reveal reveal-delay-1">
+            <span class="feature-num">04/</span>
+            <h3 class="heading-lg mb-2">Direct Partnerships</h3>
+            <p class="body-md">We work directly with founders and product leads. No account buffers, no delays, just clean engineering execution.</p>
+          </div>
+
+          <!-- Value 5 -->
+          <div class="value-card-editorial reveal reveal-delay-2">
+            <span class="feature-num">05/</span>
+            <h3 class="heading-lg mb-2">Extreme Performance</h3>
+            <p class="body-md">Page load speeds directly affect conversion metrics. We structure and compress assets to hit 98+ Lighthouse speed indices.</p>
+          </div>
+
+          <!-- Value 6 -->
+          <div class="value-card-editorial reveal reveal-delay-3">
+            <span class="feature-num">06/</span>
+            <h3 class="heading-lg mb-2">Stated Delivery</h3>
+            <p class="body-md">No vague delivery estimations. We establish clean 2-week sprints with verifiable deploy links, keeping you in control.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TEAM MEMBERS SECTION -->
+    <section class="section-pad" aria-label="Our team members">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow">Studio Personnel</span>
+          <h2 class="display-lg">The builders.</h2>
+          <p>A handpicked team of senior developers, system engineers, and visual architects.</p>
+        </div>
+
+        <div class="team-grid-editorial">
+          <!-- Member 1 -->
+          <div class="team-card-editorial reveal reveal-delay-1">
+            <div class="team-avatar-box">
+              <span>👨‍💻</span>
+              <div class="team-social-drawer">
+                <a href="#" class="team-drawer-btn" aria-label="LinkedIn">in</a>
+                <a href="#" class="team-drawer-btn" aria-label="GitHub">⌥</a>
+              </div>
+            </div>
+            <div class="team-info-box">
+              <h3 class="heading-lg">Alex Chen</h3>
+              <div class="team-role-tag">CEO & Systems Architect</div>
+              <p class="body-md mt-2">10-year tech veteran. Expert in system infrastructure and scalable AI strategies.</p>
+            </div>
+          </div>
+
+          <!-- Member 2 -->
+          <div class="team-card-editorial reveal reveal-delay-2">
+            <div class="team-avatar-box">
+              <span>👩‍🎨</span>
+              <div class="team-social-drawer">
+                <a href="#" class="team-drawer-btn" aria-label="LinkedIn">in</a>
+                <a href="#" class="team-drawer-btn" aria-label="Dribbble">🏀</a>
+              </div>
+            </div>
+            <div class="team-info-box">
+              <h3 class="heading-lg">Maya Patel</h3>
+              <div class="team-role-tag">Chief Product Designer</div>
+              <p class="body-md mt-2">Obsessed with typographic layouts, typography hierarchies, and grid spacing layouts.</p>
+            </div>
+          </div>
+
+          <!-- Member 3 -->
+          <div class="team-card-editorial reveal reveal-delay-3">
+            <div class="team-avatar-box">
+              <span>👨‍🔬</span>
+              <div class="team-social-drawer">
+                <a href="#" class="team-drawer-btn" aria-label="LinkedIn">in</a>
+                <a href="#" class="team-drawer-btn" aria-label="GitHub">⌥</a>
+              </div>
+            </div>
+            <div class="team-info-box">
+              <h3 class="heading-lg">Dr. Raj Sharma</h3>
+              <div class="team-role-tag">Director of Machine Learning</div>
+              <p class="body-md mt-2">MIT Ph.D. Designs predictive analysis modules and fine-tuned LLM interfaces.</p>
+            </div>
+          </div>
+
+          <!-- Member 4 -->
+          <div class="team-card-editorial reveal reveal-delay-4">
+            <div class="team-avatar-box">
+              <span>👩‍💼</span>
+              <div class="team-social-drawer">
+                <a href="#" class="team-drawer-btn" aria-label="LinkedIn">in</a>
+                <a href="#" class="team-drawer-btn" aria-label="Twitter">𝕏</a>
+              </div>
+            </div>
+            <div class="team-info-box">
+              <h3 class="heading-lg">Zara Williams</h3>
+              <div class="team-role-tag">VP of Growth Operations</div>
+              <p class="body-md mt-2">Coordinates sprint operations, client integrations, and performance reporting frameworks.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STORY TIMELINE SECTION -->
+    <section class="section-pad" style="background: var(--bg-surface-sub); border-top: 1px solid var(--text-main); border-bottom: 1px solid var(--text-main);" aria-label="Company timeline">
+      <div class="container">
+        <div class="section-header center reveal">
+          <span class="section-eyebrow" style="margin: 0 auto 12px;">Studio History</span>
+          <h2 class="display-lg">The compounding journey.</h2>
+          <p>How we grew from a small consultation office into a global tech partner.</p>
+        </div>
+
+        <div class="timeline-editorial">
+          <!-- Item 1 -->
+          <div class="timeline-item-editorial reveal reveal-delay-1">
+            <div class="timeline-bullet"></div>
+            <div class="timeline-year-badge">2021</div>
+            <div class="timeline-box">
+              <h3 class="heading-lg mb-1">Founding</h3>
+              <p class="body-md">Established in San Francisco with a simple goal: bring editorial design aesthetics and clean, robust systems engineering together.</p>
+            </div>
+          </div>
+
+          <!-- Item 2 -->
+          <div class="timeline-item-editorial reveal reveal-delay-2">
+            <div class="timeline-bullet"></div>
+            <div class="timeline-year-badge">2023</div>
+            <div class="timeline-box">
+              <h3 class="heading-lg mb-1">AI Practice Launch</h3>
+              <p class="body-md">Brought on specialized machine learning experts to launch custom LLM fine-tuning structures and secure agent integrations.</p>
+            </div>
+          </div>
+
+          <!-- Item 3 -->
+          <div class="timeline-item-editorial reveal reveal-delay-3">
+            <div class="timeline-bullet"></div>
+            <div class="timeline-year-badge">2025 — Present</div>
+            <div class="timeline-box">
+              <h3 class="heading-lg mb-1">Global Scale</h3>
+              <p class="body-md">Operate active partner integrations in 28+ countries with offices in San Francisco and London. Recognized for clean-code principles.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CALL TO ACTION ABOUT -->
+    <section class="section-pad" aria-label="Book strategy call CTA">
+      <div class="container">
+        <div class="section-header center reveal" style="margin-bottom: 0;">
+          <span class="section-eyebrow" style="margin: 0 auto 16px;">Get Started</span>
+          <h2 class="display-editorial">Let's build your <em>future</em> product.</h2>
+          <p class="body-lg mt-3" style="max-width: 580px; margin-left: auto; margin-right: auto; margin-bottom: 32px;">Schedule a 30-minute system diagnostic blueprint workshop with our senior engineering team today.</p>
+          <div class="flex-center gap-3 flex-wrap">
+            <a href="contact.html" class="btn btn-dark btn-lg">Book Diagnostics Call</a>
+            <a href="services.html" class="btn btn-outline btn-lg">Explore Service Range</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer id="main-footer" aria-label="Site footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.html" class="logo">
+            <div class="logo-icon">⚡</div>
+            <span class="logo-text">Synent<span>Nexus</span></span>
+          </a>
+          <p>The stark AI-powered digital consulting firm engineering bespoke digital systems worldwide.</p>
+          <div class="footer-social">
+            <a href="#" class="social-btn" aria-label="Twitter">𝕏</a>
+            <a href="#" class="social-btn" aria-label="LinkedIn">in</a>
+            <a href="#" class="social-btn" aria-label="GitHub">⌥</a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>Studio</h4>
+          <ul class="footer-links">
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="services.html">Services</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Capabilities</h4>
+          <ul class="footer-links">
+            <li><a href="services.html">Web Development</a></li>
+            <li><a href="services.html">AI Strategy</a></li>
+            <li><a href="services.html">Brand Design</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Stay Informed</h4>
+          <p style="color: var(--text-sub); font-size: 0.8rem; line-height: 1.6;">Insights on artificial interfaces, workflow development, and clean aesthetic systems.</p>
+          <form class="newsletter-form" id="newsletter-form" novalidate>
+            <input type="email" class="newsletter-input" placeholder="email@address.com" required aria-label="Email Address" />
+            <button type="submit" class="newsletter-btn">→</button>
+          </form>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2026 Synent Nexus. All rights reserved.</p>
+        <div class="flex gap-2">
+          <a href="#">Privacy Policy</a>
+          <a href="#">Terms of Service</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <button id="back-to-top" aria-label="Back to top" style="position:fixed;bottom:28px;right:28px;width:44px;height:44px;border:1px solid var(--text-main);border-radius:var(--radius-xs);background:var(--bg-surface);color:var(--text-main);font-size:1rem;font-weight:700;display:flex;align-items:center;justify-content:center;box-shadow:3px 3px 0px var(--text-main);opacity:0;transition:opacity 0.3s;z-index:999;cursor:pointer;">↑</button>
+
+  <script src="js/main.js"></script>
+  <script>
+    document.getElementById('newsletter-form')?.addEventListener('submit', function (e) {
+      e.preventDefault();
+      const email = this.querySelector('input[type="email"]').value;
+      if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        showToast('Invalid Email', 'Please check your email address formatting.', 'error');
+        return;
+      }
+      showToast('Subscribed! ⚡', 'We have added you to our studio insights dispatch.', 'success');
+      this.reset();
+    });
+  </script>
+</body>
+
+</html>
