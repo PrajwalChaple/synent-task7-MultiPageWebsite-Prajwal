@@ -1,0 +1,708 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Synent Nexus — Stark AI & Digital Consulting Agency</title>
+  <meta name="description"
+    content="Synent Nexus is a premium editorial AI & digital consulting agency engineering bespoke web platforms, custom AI workflows, and strategic brand positioning." />
+  <meta name="keywords" content="AI integrations, web applications, branding design, consulting agency" />
+  <meta property="og:title" content="Synent Nexus — Stark AI & Digital Consulting Agency" />
+  <meta property="og:description" content="We engineer intelligent interfaces and custom AI automated workflows." />
+  <link rel="stylesheet" href="css/style.css" />
+  <style>
+    /* ---- HOME PAGE SPECIFIC STYLES ---- */
+    
+    /* Hero Grid Layout */
+    .hero {
+      position: relative;
+      min-height: 90vh;
+      display: flex;
+      align-items: center;
+      padding: 120px 0 80px;
+    }
+    
+    .hero-content {
+      padding-right: 20px;
+    }
+    
+    /* Typewriter Cursor */
+    .typewriter-cursor {
+      display: inline-block;
+      width: 2.5px;
+      height: 1.1em;
+      background: var(--text-main);
+      margin-left: 5px;
+      vertical-align: middle;
+      animation: cursorBlink 1s infinite;
+    }
+    
+    @keyframes cursorBlink {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0; }
+    }
+    
+    /* Hero Dashboard Frame (Right column) */
+    .hero-dashboard-frame {
+      position: relative;
+      padding: 32px;
+      border: 1px solid var(--text-main);
+      border-radius: var(--radius-xs);
+      background: var(--bg-surface);
+      box-shadow: 6px 6px 0px var(--text-main);
+      animation: dashboardFloat 6s ease-in-out infinite;
+    }
+    
+    @keyframes dashboardFloat {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-8px); }
+    }
+    
+    .dashboard-header {
+      border-bottom: 1.5px solid var(--text-main);
+      padding-bottom: 16px;
+      margin-bottom: 20px;
+    }
+    
+    .metric-spark-container {
+      display: flex;
+      align-items: flex-end;
+      gap: 6px;
+      height: 48px;
+      margin-top: 16px;
+      padding-bottom: 4px;
+      border-bottom: 1px solid var(--border-fine);
+    }
+    
+    .spark-bar {
+      flex: 1;
+      background: var(--text-main);
+      border-radius: var(--radius-xs);
+      transition: var(--t);
+    }
+    
+    .spark-bar.highlight {
+      background: var(--accent-lime);
+      border: 1px solid var(--text-main);
+    }
+    
+    /* Brand Logo bar */
+    .brand-logo-strip {
+      border-top: 1px solid var(--text-main);
+      border-bottom: 1px solid var(--text-main);
+      background: var(--bg-surface);
+      padding: 32px 0;
+    }
+    
+    .brand-logo-flex {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 32px;
+    }
+    
+    .brand-item {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      letter-spacing: -0.02em;
+      transition: var(--t);
+    }
+    
+    .brand-item:hover {
+      color: var(--text-main);
+    }
+    
+    /* Process steps block */
+    .process-minimal-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0;
+      border: 1px solid var(--text-main);
+      background: var(--bg-surface);
+    }
+    
+    .process-step-cell {
+      padding: 40px 32px;
+      border-right: 1px solid var(--text-main);
+    }
+    
+    .process-step-cell:last-child {
+      border-right: none;
+    }
+    
+    /* Testimonial slider layouts */
+    .testimonial-slide-box {
+      border: 1px solid var(--text-main);
+      background: var(--bg-surface);
+      padding: 64px 48px;
+      box-shadow: 6px 6px 0px var(--text-main);
+      position: relative;
+    }
+    
+    .quote-symbol {
+      position: absolute;
+      top: 16px; left: 32px;
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 8rem;
+      color: var(--accent-lime);
+      line-height: 1;
+      opacity: 0.8;
+      z-index: 0;
+      pointer-events: none;
+    }
+    
+    .quote-content {
+      position: relative;
+      z-index: 1;
+    }
+    
+    .testimonial-viewport {
+      overflow: hidden;
+      position: relative;
+    }
+    
+    .testimonial-track {
+      display: flex;
+      transition: transform 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    }
+    
+    .testimonial-card-item {
+      flex: 0 0 100%;
+    }
+    
+    .editorial-quote-text {
+      font-size: clamp(1.15rem, 2.5vw, 1.45rem);
+      font-weight: 600;
+      line-height: 1.8;
+      color: var(--text-main);
+      margin-bottom: 28px;
+    }
+    
+    .editorial-author-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-top: 1.5px solid var(--text-main);
+      padding-top: 20px;
+    }
+    
+    .carousel-arrows {
+      display: flex;
+      gap: 8px;
+    }
+    
+    .arrow-btn {
+      width: 44px; height: 44px;
+      border: 1px solid var(--text-main);
+      display: flex; align-items: center; justify-content: center;
+      border-radius: var(--radius-xs);
+      font-weight: 700;
+      background: var(--bg-surface);
+      transition: var(--t);
+    }
+    
+    .arrow-btn:hover {
+      background: var(--accent-lime);
+      transform: translate(-2px, -2px);
+      box-shadow: 2px 2px 0px var(--text-main);
+    }
+    
+    /* CTA Box stark shadow */
+    .cta-box-editorial {
+      background: var(--accent-lime);
+      border: 2px solid var(--text-main);
+      border-radius: var(--radius-xs);
+      padding: 72px 48px;
+      text-align: center;
+      box-shadow: 8px 8px 0px var(--text-main);
+    }
+    
+    @media (max-width: 1024px) {
+      .process-minimal-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .process-step-cell {
+        border-bottom: 1px solid var(--text-main);
+      }
+      .process-step-cell:nth-child(even) {
+        border-right: none;
+      }
+      .process-step-cell:nth-child(3),
+      .process-step-cell:nth-child(4) {
+        border-bottom: none;
+      }
+    }
+    
+    @media (max-width: 768px) {
+      .hero {
+        padding-top: 100px;
+      }
+      .process-minimal-grid {
+        grid-template-columns: 1fr;
+      }
+      .process-step-cell {
+        border-right: none !important;
+        border-bottom: 1px solid var(--text-main) !important;
+      }
+      .process-step-cell:last-child {
+        border-bottom: none !important;
+      }
+      .testimonial-slide-box {
+        padding: 40px 24px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- HEADER -->
+  <header id="main-header">
+    <div class="header-inner">
+      <a href="index.html" class="logo" aria-label="Synent Nexus Home">
+        <div class="logo-icon">⚡</div>
+        <span class="logo-text">Synent<span>Nexus</span></span>
+      </a>
+
+      <nav aria-label="Main navigation">
+        <ul class="nav-links">
+          <li><a href="index.html" class="nav-link">Home</a></li>
+          <li><a href="about.html" class="nav-link">About</a></li>
+          <li><a href="services.html" class="nav-link">Services</a></li>
+          <li><a href="contact.html" class="nav-link">Contact</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <button class="theme-toggle" id="theme-toggle-btn" aria-label="Toggle theme" title="Toggle Theme">🌙</button>
+        <a href="contact.html" class="btn btn-dark btn-sm">Get Started</a>
+        <button class="hamburger" id="hamburger-btn" aria-label="Open menu" aria-expanded="false">
+          <span class="hamburger-line"></span>
+          <span class="hamburger-line"></span>
+          <span class="hamburger-line"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Navigation Drawer -->
+  <nav class="mobile-menu" id="mobile-menu" aria-label="Mobile navigation">
+    <button class="mobile-close" id="mobile-close" aria-label="Close menu">✕</button>
+    <a href="index.html" class="mobile-nav-link">Home</a>
+    <a href="about.html" class="mobile-nav-link">About</a>
+    <a href="services.html" class="mobile-nav-link">Services</a>
+    <a href="contact.html" class="mobile-nav-link">Contact</a>
+  </nav>
+
+  <!-- Toast Alert Container -->
+  <div id="toast-container" class="toast-container"></div>
+
+  <!-- MAIN PAGE WRAPPER -->
+  <main class="page-content">
+
+    <!-- HERO SECTION -->
+    <section class="hero" aria-label="Hero section">
+      <div class="container">
+        <div class="grid-2" style="align-items: center; gap: 60px;">
+          
+          <!-- Left: Column Content -->
+          <div class="hero-content">
+            <div class="mb-2">
+              <span class="badge-lime"><span class="badge-lime-dot"></span> Now accepting partners for 2026</span>
+            </div>
+            
+            <h1 class="display-editorial mb-3">
+              We engineer<br />
+              <em>intelligent</em> <span id="typewriter-text">interfaces</span><span class="typewriter-cursor"></span><br />
+              that scale.
+            </h1>
+            
+            <p class="body-lg mb-4" style="max-width: 540px;">
+              Synent Nexus is an editorial AI & digital consulting firm. We craft bespoke web systems, intelligent workflow integrations, and strategic visual identities for high-growth businesses.
+            </p>
+            
+            <div class="flex gap-2 flex-wrap mb-4">
+              <a href="services.html" class="btn btn-dark btn-lg">Explore Services</a>
+              <a href="about.html" class="btn btn-outline btn-lg">Our Story</a>
+            </div>
+            
+            <div class="flex gap-4 flex-wrap mt-4" style="border-top: 1px solid var(--border-fine); padding-top: 32px;">
+              <div>
+                <span class="counter font-serif-italic" data-target="150" data-suffix="+" style="font-size: 2.2rem; font-weight: 700; line-height: 1;">0+</span>
+                <div style="font-size: 0.72rem; text-transform: uppercase; font-weight: 800; color: var(--text-muted); margin-top: 4px;">Projects Shipped</div>
+              </div>
+              <div>
+                <span class="counter font-serif-italic" data-target="98" data-suffix="%" style="font-size: 2.2rem; font-weight: 700; line-height: 1;">0%</span>
+                <div style="font-size: 0.72rem; text-transform: uppercase; font-weight: 800; color: var(--text-muted); margin-top: 4px;">Client Satisfaction</div>
+              </div>
+              <div>
+                <span class="counter font-serif-italic" data-target="12" data-suffix=" Awards" style="font-size: 2.2rem; font-weight: 700; line-height: 1;">0 Awards</span>
+                <div style="font-size: 0.72rem; text-transform: uppercase; font-weight: 800; color: var(--text-muted); margin-top: 4px;">Industry Honors</div>
+              </div>
+            </div>
+          </div>
+          
+          <!-- Right: Visual Editorial Board -->
+          <div class="hero-visual">
+            <div class="hero-dashboard-frame">
+              <div class="dashboard-header flex-between">
+                <span class="badge-editorial">✦ System Active</span>
+                <span class="body-sm" style="font-weight: 700;">SF / LDN</span>
+              </div>
+              
+              <h3 class="heading-lg mb-2" style="font-family: var(--font-serif); font-style: italic;">Performance Monitor</h3>
+              <p class="body-sm" style="margin-bottom: 20px;">Continuous deployment pipelines, LLM fine-tuning schedules, and automated page optimizations.</p>
+              
+              <div class="flex-between items-center" style="background: var(--bg-surface-sub); padding: 16px; border: 1.5px solid var(--text-main); border-radius: var(--radius-xs);">
+                <div>
+                  <div style="font-size: 0.68rem; font-weight: 800; text-transform: uppercase; color: var(--text-muted);">SLA Health Score</div>
+                  <div class="font-serif-italic" style="font-size: 1.8rem; font-weight: 700; color: var(--text-main);">99.98%</div>
+                </div>
+                <div class="metric-spark-container" style="width: 100px;">
+                  <div class="spark-bar" style="height: 35%;"></div>
+                  <div class="spark-bar" style="height: 60%;"></div>
+                  <div class="spark-bar" style="height: 50%;"></div>
+                  <div class="spark-bar" style="height: 80%;"></div>
+                  <div class="spark-bar highlight" style="height: 95%;"></div>
+                </div>
+              </div>
+              
+              <div class="flex gap-2 mt-3" style="font-size: 0.75rem; font-weight: 700;">
+                <span style="display:inline-flex; align-items:center; gap:6px;"><span class="badge-lime-dot"></span> Core Engine OK</span>
+                <span style="color: var(--text-muted);">• 42 triggers run</span>
+              </div>
+            </div>
+          </div>
+          
+        </div>
+      </div>
+    </section>
+
+    <!-- CLIENT LOGO STRIP -->
+    <section class="brand-logo-strip" aria-label="Our trusted partners">
+      <div class="container">
+        <div class="brand-logo-flex">
+          <span class="brand-item">NovaTech</span>
+          <span class="brand-item">FinanceFlow</span>
+          <span class="brand-item">BloomHealth</span>
+          <span class="brand-item">ZenithCorp</span>
+          <span class="brand-item">AetherLabs</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- FEATURES LISTING -->
+    <section class="section-pad" aria-label="Why choose Synent Nexus">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow">Our Philosophy</span>
+          <h2 class="display-lg">Built for performance,<br />designed for *impact*.</h2>
+          <p>We combine stark visual minimalism with technical complexity to build platforms that grab attention and convert visitors.</p>
+        </div>
+
+        <div class="grid-3">
+          <!-- Card 1 -->
+          <div class="editorial-card reveal reveal-delay-1">
+            <span class="feature-num">01/</span>
+            <h3 class="heading-lg mb-2">Lightning Performance</h3>
+            <p class="body-md mb-3">Edge-optimized deployments and custom caching structures that reduce load speeds to sub-100ms levels.</p>
+            <div class="tag-list">
+              <span class="tag-item">Core Web Vitals</span>
+              <span class="tag-item">Edge Cache</span>
+            </div>
+          </div>
+
+          <!-- Card 2 -->
+          <div class="editorial-card reveal reveal-delay-2">
+            <span class="feature-num">02/</span>
+            <h3 class="heading-lg mb-2">Automated intelligence</h3>
+            <p class="body-md mb-3">Incorporate bespoke AI workflows, RAG knowledge stores, and LLM automation models into your business process.</p>
+            <div class="tag-list">
+              <span class="tag-item">LLM integration</span>
+              <span class="tag-item">Workflows</span>
+            </div>
+          </div>
+
+          <!-- Card 3 -->
+          <div class="editorial-card reveal reveal-delay-3">
+            <span class="feature-num">03/</span>
+            <h3 class="heading-lg mb-2">Stark Aesthetic</h3>
+            <p class="body-md mb-3">Bold type scales and carefully planned negative space that positions your agency as a high-end industry authority.</p>
+            <div class="tag-list">
+              <span class="tag-item">UI/UX</span>
+              <span class="tag-item">Brand Identity</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- METHODOLOGY FLOW -->
+    <section class="section-pad" style="background: var(--bg-surface-sub); border-top: 1px solid var(--text-main); border-bottom: 1px solid var(--text-main);" aria-label="How we work">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow">The Method</span>
+          <h2 class="display-lg">Our 4-step framework.</h2>
+          <p>From initial discovery blueprints to fine-tuned post-launch optimization schedules.</p>
+        </div>
+
+        <div class="process-minimal-grid reveal">
+          <!-- Step 1 -->
+          <div class="process-step-cell">
+            <span class="feature-num" style="border-bottom-color: var(--text-main);">I.</span>
+            <h3 class="heading-lg mb-2">Discovery</h3>
+            <p class="body-md">Comprehensive stakeholder diagnostics, technical audits, and competitor positioning reports.</p>
+          </div>
+
+          <!-- Step 2 -->
+          <div class="process-step-cell">
+            <span class="feature-num" style="border-bottom-color: var(--text-main);">II.</span>
+            <h3 class="heading-lg mb-2">Prototype</h3>
+            <p class="body-md">High-fidelity typography blueprints and interactive, component-driven wireframes.</p>
+          </div>
+
+          <!-- Step 3 -->
+          <div class="process-step-cell">
+            <span class="feature-num" style="border-bottom-color: var(--text-main);">III.</span>
+            <h3 class="heading-lg mb-2">Build</h3>
+            <p class="body-md">Semantic code creation, secure API logic structure, and automated deployment pipelines.</p>
+          </div>
+
+          <!-- Step 4 -->
+          <div class="process-step-cell">
+            <span class="feature-num" style="border-bottom-color: var(--text-main);">IV.</span>
+            <h3 class="heading-lg mb-2">Optimize</h3>
+            <p class="body-md">Post-launch speed evaluations, telemetry feedback sweeps, and conversion assessments.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CAROUSEL TESTIMONIALS -->
+    <section class="section-pad" aria-label="What our clients say">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow">Endorsements</span>
+          <h2 class="display-lg">Trusted by builders.</h2>
+        </div>
+
+        <div class="testimonial-slide-box reveal">
+          <div class="quote-symbol">“</div>
+          
+          <div class="quote-content">
+            <div class="testimonial-viewport" role="region" aria-label="Testimonials carousel">
+              <div class="testimonial-track" id="testimonial-track">
+                
+                <!-- Slide 1 -->
+                <div class="testimonial-card-item" role="group" aria-label="Testimonial 1 of 3">
+                  <p class="editorial-quote-text">"Synent Nexus did not just rebuild our website — they completely reframed our digital posture. Our automated pipeline integration drove a 340% increase in lead generations within ninety days. A masterclass in stark, high-converting agency execution."</p>
+                  <div class="editorial-author-row">
+                    <div>
+                      <strong class="heading-md" style="display:block;">Sarah Kim</strong>
+                      <span class="body-sm">Chief Executive Officer, NovaTech Solutions</span>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Slide 2 -->
+                <div class="testimonial-card-item" role="group" aria-label="Testimonial 2 of 3">
+                  <p class="editorial-quote-text">"The engineering precision was remarkable. They replaced our bloated corporate structure with an ultra-clean, minimal editorial site in weeks. Uptime is perfect and our speed metrics are the best they have ever been."</p>
+                  <div class="editorial-author-row">
+                    <div>
+                      <strong class="heading-md" style="display:block;">Marcus Rodriguez</strong>
+                      <span class="body-sm">VP of Product, FinanceFlow Inc.</span>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Slide 3 -->
+                <div class="testimonial-card-item" role="group" aria-label="Testimonial 3 of 3">
+                  <p class="editorial-quote-text">"An absolute breath of fresh air. They understand how design shapes business outcomes. The bespoke calculator they engineered has completely streamlined our custom pricing operations."</p>
+                  <div class="editorial-author-row">
+                    <div>
+                      <strong class="heading-md" style="display:block;">Lisa Park</strong>
+                      <span class="body-sm">Founder, Bloom Health App</span>
+                    </div>
+                  </div>
+                </div>
+
+              </div>
+            </div>
+            
+            <div class="flex-between mt-4">
+              <div style="font-family: var(--font-serif); font-style: italic; font-size: 0.9rem; color: var(--text-muted);">
+                Verified Client Accounts
+              </div>
+              <div class="carousel-arrows">
+                <button type="button" class="arrow-btn" id="prev-btn" aria-label="Previous slide">←</button>
+                <button type="button" class="arrow-btn" id="next-btn" aria-label="Next slide">→</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- CALL TO ACTION -->
+    <section class="section-pad" aria-label="Start your project today">
+      <div class="container">
+        <div class="cta-box-editorial reveal">
+          <h2 class="display-lg mb-2" style="color: var(--black);">Ready to build something *substantial*?</h2>
+          <p class="body-lg mb-4" style="color: var(--black); max-width: 600px; margin-left: auto; margin-right: auto; font-weight: 500;">
+            Join highly ambitious companies scaling their platforms. Let's design your product outline together.
+          </p>
+          <div class="flex gap-2 justify-center flex-wrap">
+            <a href="contact.html" class="btn btn-dark btn-lg">Request Consultation</a>
+            <a href="services.html" class="btn btn-outline btn-lg" style="border-color: var(--text-main); background: transparent;">View Services</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer id="main-footer" aria-label="Site footer">
+    <div class="container">
+      <div class="footer-grid">
+        <!-- Brand column -->
+        <div class="footer-brand">
+          <a href="index.html" class="logo">
+            <div class="logo-icon">⚡</div>
+            <span class="logo-text">Synent<span>Nexus</span></span>
+          </a>
+          <p>The stark AI-powered digital consulting firm engineering bespoke digital systems worldwide.</p>
+          <div class="footer-social">
+            <a href="#" class="social-btn" aria-label="Twitter">𝕏</a>
+            <a href="#" class="social-btn" aria-label="LinkedIn">in</a>
+            <a href="#" class="social-btn" aria-label="GitHub">⌥</a>
+          </div>
+        </div>
+
+        <!-- Links Col 1 -->
+        <div class="footer-col">
+          <h4>Studio</h4>
+          <ul class="footer-links">
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="services.html">Services</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+
+        <!-- Links Col 2 -->
+        <div class="footer-col">
+          <h4>Capabilities</h4>
+          <ul class="footer-links">
+            <li><a href="services.html">Web Development</a></li>
+            <li><a href="services.html">AI Strategy</a></li>
+            <li><a href="services.html">Brand Design</a></li>
+          </ul>
+        </div>
+
+        <!-- Newsletter Col -->
+        <div class="footer-col">
+          <h4>Stay Informed</h4>
+          <p style="color: var(--text-sub); font-size: 0.8rem; line-height: 1.6;">Insights on artificial interfaces, workflow development, and clean aesthetic systems.</p>
+          <form class="newsletter-form" id="newsletter-form" novalidate>
+            <input type="email" class="newsletter-input" id="newsletter-email" placeholder="email@address.com" required aria-label="Email Address" />
+            <button type="submit" class="newsletter-btn">→</button>
+          </form>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>© 2026 Synent Nexus. All rights reserved.</p>
+        <div class="flex gap-2">
+          <a href="#">Privacy Policy</a>
+          <a href="#">Terms of Service</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Back to Top Trigger -->
+  <button id="back-to-top" aria-label="Back to top" style="position:fixed;bottom:28px;right:28px;width:44px;height:44px;border:1px solid var(--text-main);border-radius:var(--radius-xs);background:var(--bg-surface);color:var(--text-main);font-size:1rem;font-weight:700;display:flex;align-items:center;justify-content:center;box-shadow:3px 3px 0px var(--text-main);opacity:0;transition:opacity 0.3s;z-index:999;cursor:pointer;">↑</button>
+
+  <script src="js/main.js"></script>
+  <script>
+    /* ---- HOME PAGE SPECIFIC JS ---- */
+
+    /* 1. Typewriter Animation */
+    (function () {
+      const phrases = ['interfaces', 'workflows', 'applications', 'identities', 'platforms'];
+      const target = document.getElementById('typewriter-text');
+      if (!target) return;
+
+      let wordIdx = 0;
+      let letterIdx = 0;
+      let isDeleting = false;
+
+      function step() {
+        const word = phrases[wordIdx];
+        if (!isDeleting) {
+          target.textContent = word.substring(0, ++letterIdx);
+          if (letterIdx === word.length) {
+            isDeleting = true;
+            setTimeout(step, 2000);
+            return;
+          }
+        } else {
+          target.textContent = word.substring(0, --letterIdx);
+          if (letterIdx === 0) {
+            isDeleting = false;
+            wordIdx = (wordIdx + 1) % phrases.length;
+          }
+        }
+        setTimeout(step, isDeleting ? 40 : 80);
+      }
+      step();
+    })();
+
+    /* 2. Carousel Testimonial Mechanics */
+    (function () {
+      const track = document.getElementById('testimonial-track');
+      const prev = document.getElementById('prev-btn');
+      const next = document.getElementById('next-btn');
+      if (!track || !prev || !next) return;
+
+      let current = 0;
+      const count = track.querySelectorAll('.testimonial-card-item').length;
+
+      function shift(index) {
+        current = (index + count) % count;
+        track.style.transform = `translateX(-${current * 100}%)`;
+      }
+
+      prev.addEventListener('click', () => shift(current - 1));
+      next.addEventListener('click', () => shift(current + 1));
+
+      // Auto rotation
+      let timer = setInterval(() => shift(current + 1), 6000);
+      track.addEventListener('mouseenter', () => clearInterval(timer));
+      track.addEventListener('mouseleave', () => {
+        timer = setInterval(() => shift(current + 1), 6000);
+      });
+    })();
+
+    /* 3. Newsletter Submission */
+    document.getElementById('newsletter-form')?.addEventListener('submit', function (e) {
+      e.preventDefault();
+      const email = document.getElementById('newsletter-email').value;
+      if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        showToast('Invalid Email', 'Please check your email address formatting.', 'error');
+        return;
+      }
+      showToast('Subscribed! ⚡', 'We have added you to our studio insights dispatch.', 'success');
+      this.reset();
+    });
+  </script>
+</body>
+
+</html>
