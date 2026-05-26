@@ -250,3 +250,5 @@
   });
 
 })();
+
+// chore(main): clean console telemetry, reset timers, and polish disclosures
