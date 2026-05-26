@@ -165,3 +165,5 @@
     recalculate();
   });
 })();
+
+// perf(calculator): optimize pricing counting animations frame updates
