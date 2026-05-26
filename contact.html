@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact Us — Synent Nexus</title>
+  <meta name="description"
+    content="Connect with Synent Nexus. Submit custom project scopes, request design blueprints, or browse frequently asked questions. Let's engineer together." />
+  <link rel="stylesheet" href="css/style.css" />
+  <style>
+    /* ---- CONTACT PAGE SPECIFIC STYLES ---- */
+    
+    /* Info Cards Column (Left) */
+    .contact-info-col {
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+    }
+    
+    .contact-card-editorial {
+      background: var(--bg-surface);
+      border: 1px solid var(--text-main);
+      border-radius: var(--radius-xs);
+      padding: 32px;
+      transition: var(--t);
+      position: relative;
+    }
+    
+    .contact-card-editorial:hover {
+      transform: translate(-4px, -4px);
+      box-shadow: 4px 4px 0px var(--text-main);
+    }
+    
+    .contact-card-editorial h3 {
+      font-size: 1.15rem;
+      font-weight: 800;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    
+    .contact-card-editorial p {
+      font-size: 0.9rem;
+      color: var(--text-sub);
+    }
+    
+    .contact-card-editorial a {
+      display: inline-block;
+      margin-top: 10px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--text-main);
+      text-decoration: underline;
+    }
+    
+    /* Saved Estimate Stark banner */
+    .saved-calc-banner {
+      background: var(--accent-lime);
+      color: var(--black);
+      border: 1.5px solid var(--text-main);
+      border-radius: var(--radius-xs);
+      padding: 16px 20px;
+      margin-bottom: 32px;
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      box-shadow: 3px 3px 0px var(--text-main);
+      animation: bannerSlideUp 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94) both;
+    }
+    
+    @keyframes bannerSlideUp {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    
+    .saved-calc-title {
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+    
+    .saved-calc-price {
+      font-size: 1.35rem;
+      font-weight: 900;
+    }
+    
+    .saved-calc-reset {
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      background: var(--bg-surface);
+      color: var(--text-main);
+      border: 1px solid var(--text-main);
+      padding: 4px 12px;
+      border-radius: var(--radius-xs);
+      cursor: pointer;
+      transition: var(--t);
+    }
+    
+    .saved-calc-reset:hover {
+      background: var(--text-main);
+      color: var(--accent-lime);
+    }
+    
+    .form-group-flex {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+    
+    .contact-form-frame {
+      background: var(--bg-surface);
+      border: 1px solid var(--text-main);
+      border-radius: var(--radius-xs);
+      padding: 48px;
+      box-shadow: 6px 6px 0px var(--text-main);
+      position: relative;
+    }
+    
+    .contact-form-frame::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 4px;
+      background: var(--accent-lime);
+    }
+    
+    @media (max-width: 1024px) {
+      .contact-form-frame { padding: 36px; }
+    }
+    
+    @media (max-width: 768px) {
+      .form-group-flex { grid-template-columns: 1fr; gap: 0; }
+      .contact-form-frame { padding: 28px; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- HEADER -->
+  <header id="main-header">
+    <div class="header-inner">
+      <a href="index.html" class="logo">
+        <div class="logo-icon">⚡</div>
+        <span class="logo-text">Synent<span>Nexus</span></span>
+      </a>
+      <nav aria-label="Main navigation">
+        <ul class="nav-links">
+          <li><a href="index.html" class="nav-link">Home</a></li>
+          <li><a href="about.html" class="nav-link">About</a></li>
+          <li><a href="services.html" class="nav-link">Services</a></li>
+          <li><a href="contact.html" class="nav-link">Contact</a></li>
+        </ul>
+      </nav>
+      <div class="header-actions">
+        <button class="theme-toggle" id="theme-toggle-btn" aria-label="Toggle theme">🌙</button>
+        <a href="contact.html" class="btn btn-dark btn-sm">Get Started</a>
+        <button class="hamburger" id="hamburger-btn" aria-label="Open menu" aria-expanded="false">
+          <span class="hamburger-line"></span>
+          <span class="hamburger-line"></span>
+          <span class="hamburger-line"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Menu Drawer -->
+  <nav class="mobile-menu" id="mobile-menu" aria-label="Mobile navigation">
+    <button class="mobile-close" id="mobile-close" aria-label="Close menu">✕</button>
+    <a href="index.html" class="mobile-nav-link">Home</a>
+    <a href="about.html" class="mobile-nav-link">About</a>
+    <a href="services.html" class="mobile-nav-link">Services</a>
+    <a href="contact.html" class="mobile-nav-link">Contact</a>
+  </nav>
+
+  <div id="toast-container" class="toast-container"></div>
+
+  <main class="page-content">
+
+    <!-- PAGE HERO -->
+    <section class="page-hero" aria-label="Contact page hero">
+      <div class="container">
+        <div class="breadcrumb">
+          <a href="index.html">Home</a>
+          <span class="breadcrumb-sep">→</span>
+          <span>Contact</span>
+        </div>
+        <span class="section-eyebrow">Studio Communications</span>
+        <h1 class="display-editorial mt-1">Let's build something<br /><em>substantial</em> together.</h1>
+        <p class="body-lg mt-3" style="max-width: 600px;">Have a custom roadmap query, need an SLA proposal, or want to verify estimations? Submit details below to initiate scopes.</p>
+      </div>
+    </section>
+
+    <!-- CONTACT CONTAINER LAYOUT -->
+    <section class="section-pad" aria-label="Communications form and office directions">
+      <div class="container">
+        <div class="grid-2" style="align-items: start; gap: 48px;">
+          
+          <!-- Left Column: Details -->
+          <div class="contact-info-col reveal">
+            <div class="flex gap-2 flex-wrap mb-2">
+              <span class="badge-lime"><span class="badge-lime-dot"></span> Response < 12 Hours</span>
+              <span class="badge-editorial">Global Support</span>
+            </div>
+
+            <div class="section-header" style="margin-bottom: 24px;">
+              <h2 class="display-md">Global Offices</h2>
+              <p>Prefer direct channel dispatches, regional calls, or meeting developers at our regional head office locations?</p>
+            </div>
+
+            <!-- Card 1 -->
+            <div class="contact-card-editorial">
+              <h3><span>✉️</span> Direct Dispatches</h3>
+              <p>For custom proposals, client integrations, or team resources:</p>
+              <a href="mailto:hello@synentnexus.com">hello@synentnexus.com</a>
+            </div>
+
+            <!-- Card 2 -->
+            <div class="contact-card-editorial">
+              <h3><span>📞</span> Regional Telephone</h3>
+              <p>Mon–Fri, 9am–6pm PST. Connect directly to studio leads:</p>
+              <a href="tel:+18005550199">+1 (800) 555-0199</a>
+            </div>
+
+            <!-- Card 3 -->
+            <div class="contact-card-editorial">
+              <h3><span>📍</span> Regional Head Offices</h3>
+              <p style="font-weight: 700; margin-bottom: 4px; color: var(--text-main);">San Francisco Headquarters:</p>
+              <p style="margin-bottom: 12px;">100 Pine Street, Suite 1250, San Francisco, CA 94111</p>
+              <p style="font-weight: 700; margin-bottom: 4px; color: var(--text-main);">London Office:</p>
+              <p>20 Primrose Street, London, EC2A 2EW, United Kingdom</p>
+            </div>
+          </div>
+
+          <!-- Right Column: Rebuilt Form -->
+          <div class="reveal reveal-delay-2">
+            <div class="contact-form-frame">
+              
+              <!-- Pre-filled Estimations Banner -->
+              <div class="saved-calc-banner" id="saved-estimate-banner">
+                <div>
+                  <div class="saved-calc-title">Saved estimate detected</div>
+                  <div class="saved-calc-price" id="banner-price">$0</div>
+                </div>
+                <button type="button" class="saved-calc-reset" id="banner-clear-btn">Reset</button>
+              </div>
+
+              <div class="section-header" style="margin-bottom: 28px;">
+                <h3 class="heading-lg" style="margin-bottom: 4px;">Initiate Scoping</h3>
+                <p class="body-sm" style="margin-top: 0;">Submit parameters to receive a custom visual wireframe roadmap proposal.</p>
+              </div>
+
+              <form id="contact-form" novalidate>
+                <div class="form-group-flex">
+                  <!-- Name -->
+                  <div class="form-group">
+                    <label for="name" class="form-label">Full Name *</label>
+                    <input type="text" id="name" class="form-control" placeholder="Sarah Kim" required />
+                    <div class="form-error" id="name-error">Name parameter required.</div>
+                  </div>
+
+                  <!-- Email -->
+                  <div class="form-group">
+                    <label for="email" class="form-label">Email Address *</label>
+                    <input type="email" id="email" class="form-control" placeholder="sarah@company.com" required />
+                    <div class="form-error" id="email-error">Valid email address parameter required.</div>
+                  </div>
+                </div>
+
+                <div class="form-group-flex">
+                  <!-- Service -->
+                  <div class="form-group">
+                    <label for="service-select" class="form-label">Capability Required</label>
+                    <select id="service-select" class="form-control">
+                      <option value="web">Web & App Development</option>
+                      <option value="ai">AI Strategy & Integration</option>
+                      <option value="brand">Brand Design & Identity</option>
+                      <option value="marketing">Digital Growth Systems</option>
+                      <option value="other">Other / Custom scope</option>
+                    </select>
+                  </div>
+
+                  <!-- Speed -->
+                  <div class="form-group">
+                    <label for="timeline-select" class="form-label">Delivery Speed</label>
+                    <select id="timeline-select" class="form-control">
+                      <option value="standard">Standard Speed</option>
+                      <option value="accelerated">Accelerated Speed</option>
+                      <option value="rush">Rush Speed (ASAP)</option>
+                    </select>
+                  </div>
+                </div>
+
+                <!-- Message -->
+                <div class="form-group">
+                  <label for="message" class="form-label">Project Scope Details *</label>
+                  <textarea id="message" class="form-control" rows="5" placeholder="Outline your requirements, target user bases, scaling goals, or calculator estimated setups..." required></textarea>
+                  <div class="form-error" id="message-error">Project scope parameter required.</div>
+                </div>
+
+                <!-- Consent checkbox -->
+                <div class="form-group">
+                  <label class="checkbox-group" id="consent-wrapper" style="font-size:0.85rem; line-height:1.6; color:var(--text-sub);">
+                    <input type="checkbox" id="consent" required />
+                    <span>
+                      I agree to the <a href="#" style="text-decoration: underline; color: var(--text-main); font-weight:700;">Terms of Service</a> and <a href="#" style="text-decoration: underline; color: var(--text-main); font-weight:700;">Privacy Policy</a>, and consent to receiving studio communications regarding my query. *
+                    </span>
+                  </label>
+                  <div class="form-error" id="consent-error" style="margin-left: 28px;">Consent approval parameter required.</div>
+                </div>
+
+                <button type="submit" class="btn btn-dark w-full mt-2" style="justify-content: center; height: 52px;">
+                  Submit Request →
+                </button>
+              </form>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQS ACCORDION SECTION -->
+    <section class="section-pad" style="background: var(--bg-surface-sub); border-top: 1px solid var(--text-main); border-bottom: 1px solid var(--text-main);" aria-label="Frequently asked questions">
+      <div class="container">
+        <div class="section-header center reveal">
+          <span class="section-eyebrow" style="margin: 0 auto 12px;">Diagnostics</span>
+          <h2 class="display-lg">Frequently asked questions.</h2>
+          <p>Common questions concerning delivery speeds, platform maintenance, IP ownership, and technical setups.</p>
+        </div>
+
+        <div class="faq-wrapper accordion-wrapper reveal">
+          
+          <div class="accordion-item">
+            <div class="accordion-header" id="faq1-header" aria-expanded="false" aria-controls="faq1">
+              <span>What technologies do you prefer building with?</span>
+              <span class="accordion-icon">+</span>
+            </div>
+            <div class="accordion-body" id="faq1" role="region" aria-labelledby="faq1-header">
+              <div class="accordion-body-inner">
+                We design structural applications using Next.js, React, Node.js, and TypeScript. Custom machine learning architectures and integration scripts are coded in Python and TensorFlow. We deploy utilizing edge cloud vectors (AWS, Vercel, Firebase) for lightning speeds.
+              </div>
+            </div>
+          </div>
+
+          <div class="accordion-item">
+            <div class="accordion-header" id="faq2-header" aria-expanded="false" aria-controls="faq2">
+              <span>How does the calculator pre-fill scoping process work?</span>
+              <span class="accordion-icon">+</span>
+            </div>
+            <div class="accordion-body" id="faq2" role="region" aria-labelledby="faq2-header">
+              <div class="accordion-body-inner">
+                Our calculator tracks custom requirements. Clicking "Initiate Quote Request" caches your inputs in local memory, auto-fills contact selects, and writes a neat, formatted breakdown of your selections in the details box.
+              </div>
+            </div>
+          </div>
+
+          <div class="accordion-item">
+            <div class="accordion-header" id="faq3-header" aria-expanded="false" aria-controls="faq3">
+              <span>Do we own the full intellectual property (IP)?</span>
+              <span class="accordion-icon">+</span>
+            </div>
+            <div class="accordion-body" id="faq3" role="region" aria-labelledby="faq3-header">
+              <div class="accordion-body-inner">
+                Yes. Upon final scope handoff and project invoice settlement, 100% intellectual property, visual graphic files, databases, repository keys, and code directories are transferred directly and permanently to your organization.
+              </div>
+            </div>
+          </div>
+
+          <div class="accordion-item">
+            <div class="accordion-header" id="faq4-header" aria-expanded="false" aria-controls="faq4">
+              <span>Can we request post-launch SLA maintenance?</span>
+              <span class="accordion-icon">+</span>
+            </div>
+            <div class="accordion-body" id="faq4" role="region" aria-labelledby="faq4-header">
+              <div class="accordion-body-inner">
+                We compile modular maintenance retainers that cover continuous speed checks, package updates, edge cloud scaling setups, security scans, and dedicated development sprints.
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer id="main-footer" aria-label="Site footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.html" class="logo">
+            <div class="logo-icon">⚡</div>
+            <span class="logo-text">Synent<span>Nexus</span></span>
+          </a>
+          <p>The stark AI-powered digital consulting firm engineering bespoke digital systems worldwide.</p>
+          <div class="footer-social">
+            <a href="#" class="social-btn" aria-label="Twitter">𝕏</a>
+            <a href="#" class="social-btn" aria-label="LinkedIn">in</a>
+            <a href="#" class="social-btn" aria-label="GitHub">⌥</a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>Studio</h4>
+          <ul class="footer-links">
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="services.html">Services</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Capabilities</h4>
+          <ul class="footer-links">
+            <li><a href="services.html">Web Development</a></li>
+            <li><a href="services.html">AI Strategy</a></li>
+            <li><a href="services.html">Brand Design</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Stay Informed</h4>
+          <p style="color: var(--text-sub); font-size: 0.8rem; line-height: 1.6;">Insights on artificial interfaces, workflow development, and clean aesthetic systems.</p>
+          <form class="newsletter-form" id="newsletter-form" novalidate>
+            <input type="email" class="newsletter-input" placeholder="email@address.com" required aria-label="Email Address" />
+            <button type="submit" class="newsletter-btn">→</button>
+          </form>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2026 Synent Nexus. All rights reserved.</p>
+        <div class="flex gap-2">
+          <a href="#">Privacy Policy</a>
+          <a href="#">Terms of Service</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <button id="back-to-top" aria-label="Back to top" style="position:fixed;bottom:28px;right:28px;width:44px;height:44px;border:1px solid var(--text-main);border-radius:var(--radius-xs);background:var(--bg-surface);color:var(--text-main);font-size:1rem;font-weight:700;display:flex;align-items:center;justify-content:center;box-shadow:3px 3px 0px var(--text-main);opacity:0;transition:opacity 0.3s;z-index:999;cursor:pointer;">↑</button>
+
+  <script src="js/main.js"></script>
+  <script src="js/contact.js"></script>
+  <script>
+    document.getElementById('newsletter-form')?.addEventListener('submit', function (e) {
+      e.preventDefault();
+      const email = this.querySelector('input[type="email"]').value;
+      if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        showToast('Invalid Email', 'Please check your email address formatting.', 'error');
+        return;
+      }
+      showToast('Subscribed! ⚡', 'We have added you to our studio insights dispatch.', 'success');
+      this.reset();
+    });
+  </script>
+</body>
+
+</html>
