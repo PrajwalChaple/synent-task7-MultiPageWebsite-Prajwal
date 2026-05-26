@@ -812,3 +812,5 @@ hr { border: none; border-top: 1px solid var(--border-fine); }
 @media (max-width: 480px) {
   .container { padding: 0 20px; }
 }
+
+/* style(css): fine-tune responsive breakpoints and focus outline borders */
